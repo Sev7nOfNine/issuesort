@@ -1,0 +1,60 @@
+name: "issuesort"
+description: "Triage a newly opened GitHub issue: detect duplicates and suggest labels."
+branding:
+  icon: "tag"
+  color: "blue"
+
+inputs:
+  api-key:
+    description: "API key for the OpenAI-compatible provider."
+    required: true
+  model:
+    description: "Chat model for label suggestion."
+    required: false
+    default: "gpt-4o-mini"
+  embed-model:
+    description: "Embedding model for duplicate detection."
+    required: false
+    default: "text-embedding-3-small"
+  base-url:
+    description: "OpenAI-compatible base URL."
+    required: false
+    default: "https://api.openai.com/v1"
+  github-token:
+    description: "Token used to read issues and post the triage comment."
+    required: false
+    default: ${{ github.token }}
+  threshold:
+    description: "Duplicate similarity threshold (0-1)."
+    required: false
+    default: "0.83"
+  apply-labels:
+    description: "Apply the suggested labels (true/false)."
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.x"
+    - name: Install issuesort
+      shell: bash
+      run: pip install issuesort
+    - name: Triage issue
+      shell: bash
+      env:
+        OPENAI_API_KEY: ${{ inputs.api-key }}
+        OPENAI_BASE_URL: ${{ inputs.base-url }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+      run: >
+        issuesort
+        --repo "${{ github.repository }}"
+        --issue "${{ github.event.issue.number }}"
+        --model "${{ inputs.model }}"
+        --embed-model "${{ inputs.embed-model }}"
+        --threshold "${{ inputs.threshold }}"
+        ${{ inputs.apply-labels == 'true' && '--apply-labels' || '' }}
+        --post

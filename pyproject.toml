@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "issuesort"
+version = "0.1.0"
+description = "Triage GitHub issues with AI: detect duplicates by meaning and suggest labels. CLI + GitHub Action. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Seven Of Nine" }]
+keywords = [
+    "github",
+    "issues",
+    "triage",
+    "duplicate-detection",
+    "labels",
+    "github-action",
+    "llm",
+    "embeddings",
+    "maintainer",
+    "automation",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Bug Tracking",
+    "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/Sev7nOfNine/issuesort"
+Repository = "https://github.com/Sev7nOfNine/issuesort"
+Issues = "https://github.com/Sev7nOfNine/issuesort/issues"
+
+[project.scripts]
+issuesort = "issuesort.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/issuesort"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/issuesort", "README.md", "LICENSE", "CHANGELOG.md", "tests", "action.yml"]
